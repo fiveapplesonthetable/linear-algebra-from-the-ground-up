@@ -613,8 +613,11 @@ column $k$ (indexing from $0$), the entry
 \]
 Row $j$ is the list of powers $1,\omega^j,\omega^{2j},\dots,\omega^{(n-1)j}$ -- a
 single pure oscillation sampled at $n$ points, oscillating $j$ times around the
-circle. Multiplying a signal $\vec x$ by $\mat F$ asks, in each row $j$, ``how much
-of frequency $j$ is in $\vec x$?'' For $n=4$, with $\omega = e^{2\pi i/4} = i$
+circle. Multiplying a signal $\vec x$ by $\mat F$ asks, row by row, how much of each
+oscillation is in $\vec x$. (Watch the conjugates. The product $\mat F\vec x$ does not
+conjugate the rows, so row $j$ takes the inner product with the conjugate oscillation,
+which is frequency $n-j$. To measure frequency $j$ itself, use $\mat F^{*}$. The $n$
+answers are the same either way, listed in a different order.) For $n=4$, with $\omega = e^{2\pi i/4} = i$
 (since a quarter turn lands on $i$), the powers cycle $i^0,i^1,i^2,i^3 =
 1,i,-1,-i$, and
 \[

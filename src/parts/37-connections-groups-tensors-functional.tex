@@ -397,8 +397,8 @@ coordinate-swap geometry behind them.
 coordinates, which is reflection across the symmetric line $\protect\colvec{1\\1}$.
 That line and the antisymmetric line $\protect\colvec{1\\-1}$ are the invariant
 subspaces: in this rotated basis \emph{both} group matrices are diagonal at once.
-Simultaneously diagonalizing the whole family is the representation-theory analogue
-of diagonalizing a single matrix.}
+Simultaneously block-diagonalizing a whole family (here all the way down to $1\times1$
+blocks) is the representation-theory analogue of diagonalizing a single matrix.}
 \label{ch37:fig-rep}
 \end{figure}
 
@@ -410,7 +410,7 @@ irreducible pieces of that symmetry, and those pieces are forced to be the natur
 coordinates. The energy levels of the hydrogen atom, the multiplets of particle
 physics, the selection rules of spectroscopy, the normal modes of a symmetric
 molecule -- all are the irreducible representations of the system's symmetry group,
-found by simultaneously diagonalizing a family of matrices. Diagonalization, which
+found by simultaneously block-diagonalizing a family of matrices. Diagonalization, which
 you learned to do for one matrix, becomes the engine that classifies the structure
 of the physical world.
 \end{aestheticbox}
@@ -791,8 +791,10 @@ doorway seen from three angles.
   \item \textbf{Groups} took the matrices that preserve geometry and asked about
         \emph{their} structure -- how they combine, what symmetries they encode,
         and how a symmetry can \emph{act} on a space. The recurring miracle was
-        simultaneous diagonalization: the irreducible representations are the
-        eigen-decomposition of an entire symmetry at once.
+        simultaneous block-diagonalization: the irreducible representations are the
+        smallest blocks that an entire symmetry shares. When the group's matrices
+        commute, the blocks shrink (over $\C$) to single numbers, and this is an
+        eigen-decomposition of the entire symmetry at once.
   \item \textbf{Tensors} took linearity-in-one-slot and let it happen in several
         slots at once. Outer products, the determinant as an alternating form, and
         the multi-index arrays of machine learning are all the same idea: stack the

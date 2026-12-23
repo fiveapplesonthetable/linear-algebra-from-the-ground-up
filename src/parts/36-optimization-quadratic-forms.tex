@@ -20,9 +20,9 @@ finding the best answer.
 
 We will build the picture first. Then we will learn to read off, from a matrix
 alone, whether a surface curves up into a bowl (a minimum), down into a dome (a
-maximum), or twists into a saddle (neither). Along the way we will see that
-``positive definite'' and ``convex'' and ``has a unique minimum'' are three phrasings
-of one idea, that least squares is just the gradient of a bowl set to zero, and that
+maximum), or twists into a saddle (neither). Along the way we will see that, for a
+quadratic, ``positive definite'' and ``strictly convex'' and ``has a unique minimum'' are
+three phrasings of one idea, that least squares is just the gradient of a bowl set to zero, and that
 constrained optimization -- minimizing on a curve or a sphere -- hands us the
 eigenvalue problem all over again through Lagrange multipliers.
 
@@ -525,7 +525,7 @@ exactly one lowest point and downhill always leads there.}
 
 The connection back to our matrices is exact.
 
-\begin{theorem}[PD Hessian $\Leftrightarrow$ convex quadratic]
+\begin{theorem}[Positive semidefinite Hessian $\Leftrightarrow$ convex]
 \label{ch36:thm-convex}
 A quadratic function $f(\vec{x})=\tfrac12\vec{x}\T\mat{A}\vec{x} - \vec{b}\T\vec{x}+c$
 with symmetric $\mat{A}$ is convex if and only if $\mat{A}$ is positive
@@ -547,11 +547,11 @@ single bottom.
 \begin{aestheticbox}
 This is the quiet reason linear algebra rules optimization. ``Convex'' is the
 dividing line between problems we can solve reliably and problems that hide local
-traps. And convex, for the smooth quadratic-ish landscapes that dominate science and
-machine learning, \emph{means positive definite Hessian} -- an eigenvalue condition.
-Three vocabularies -- the analyst's ``convex,'' the optimizer's ``unique global
-minimum,'' the algebraist's ``positive definite'' -- name a single geometric fact:
-the surface is a bowl.
+traps. And convex, for a smooth function, \emph{means a positive semidefinite Hessian
+everywhere} -- an eigenvalue condition. For a quadratic, three vocabularies -- the
+analyst's ``strictly convex,'' the optimizer's ``unique global minimum,'' the
+algebraist's ``positive definite'' -- name a single geometric fact: the surface is a
+bowl.
 \end{aestheticbox}
 
 \subsection{Solving the bowl directly}
@@ -900,8 +900,10 @@ $\lambda_1 y_1^2+\cdots+\lambda_n y_n^2$ -- a sum of squares weighted by eigenva
 $\Rightarrow$ bowl (minimum), mixed $\Rightarrow$ saddle. Check it fast with
 trace/determinant or leading minors.
 \item To \emph{find} optima of a general $f$: gradient zero locates flat spots; the
-\emph{Hessian} (a quadratic form) classifies them. Positive definite Hessian
-$\Leftrightarrow$ convex $\Leftrightarrow$ unique minimum.
+\emph{Hessian} (a quadratic form) classifies them. Positive definite at a flat spot
+$\Rightarrow$ local minimum. Positive semidefinite everywhere $\Leftrightarrow$ convex, and
+then every flat spot is a global minimum. For a quadratic, positive definite
+$\Leftrightarrow$ strictly convex $\Leftrightarrow$ unique minimum.
 \item \emph{Constrained} optima align gradients ($\nabla f=\lambda\nabla g$). On the
 unit sphere this regenerates the eigenvalue problem, and the Rayleigh quotient bounds
 the form between $\lambda_{\min}$ and $\lambda_{\max}$.
@@ -912,7 +914,7 @@ Optimization turned out not to be a new subject at all. It is the geometry of
 symmetric matrices -- curvature, bowls, and principal axes -- with a thin layer of
 calculus (the gradient) on top to locate the flat spots. Positive definiteness, which
 looked like a technical condition back in the matrix chapters, is revealed as the
-single most useful property a problem can have: it is the guarantee that your
+single most useful property a quadratic problem can have: it is the guarantee that your
 landscape is a bowl, that downhill leads home, and that the best answer exists, is
 unique, and can be found. Carry the bowl with you; it is hiding under almost
 everything that follows.

@@ -446,8 +446,10 @@ saved.
 The discrete Fourier transform, which underlies JPEG, MP3, and every digital signal pipeline, is
 built entirely from the numbers $\omega^k = e^{-2\pi i k/n}$ --- equally spaced points around the unit
 circle, called \emph{roots of unity}. The transform writes a signal as a combination of these pure
-rotations at different speeds. Because each $\omega^k$ has modulus $1$, the transform never inflates
-energy; that length-preservation is exactly the statement that the Fourier matrix is \emph{unitary},
+rotations at different speeds. The columns of the Fourier matrix are perpendicular, and each has
+length $\sqrt n$, because its $n$ entries all have modulus $1$. Divide by $\sqrt n$ and the transform
+preserves energy; that length-preservation is exactly the statement that the scaled Fourier matrix is
+\emph{unitary},
 the complex cousin of an orthogonal matrix. The Fourier chapter of this book takes $e^{i\theta}$ as
 its alphabet, so being fluent here pays off directly there.
 \end{applicationbox}
@@ -653,8 +655,8 @@ The only point where $\nabla f = \vec{0}$ is the origin, and the bowl shape tell
 
 \begin{example}[The gradient of a quadratic form]
 \label{ch39:ex-quadform}
-The optimization chapter lives on quadratic forms $f(\vec{x}) = \tfrac12 \vec{x}\T\mat{A}\vec{x} -
-\vec{b}\T\vec{x}$ with $\mat{A}$ symmetric. Its gradient is the tidy
+The optimization chapter lives on quadratic forms with a linear part added,
+$f(\vec{x}) = \tfrac12 \vec{x}\T\mat{A}\vec{x} - \vec{b}\T\vec{x}$ with $\mat{A}$ symmetric. Its gradient is the tidy
 \[
 \nabla f(\vec{x}) = \mat{A}\vec{x} - \vec{b},
 \]
