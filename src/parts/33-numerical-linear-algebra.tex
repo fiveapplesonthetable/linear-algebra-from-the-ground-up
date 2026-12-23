@@ -1,6 +1,6 @@
 \chapter{Numerical Linear Algebra}
 
-Every formula in this book has been exact. We wrote $\inv{\mat{A}}$, we wrote
+Every formula in this book has been exact. We wrote $\mat{A}\inv$, we wrote
 $\sqrt{2}$, we wrote $1/3$, and we trusted those symbols to mean precisely what they
 say. A real computer does not get that luxury. It stores numbers in a fixed number of
 bits, so $1/3$ becomes $0.3333333\ldots$ chopped off somewhere, $\sqrt{2}$ becomes a
@@ -202,26 +202,26 @@ ill-conditioned system.}
 Let us put a number on that delicacy. Start from $\mat{A}\vec{x}=\vec{b}$ and perturb
 the right side to $\vec{b}+\Delta\vec{b}$, giving a new solution
 $\vec{x}+\Delta\vec{x}$. Subtracting the two systems, $\mat{A}\,\Delta\vec{x} =
-\Delta\vec{b}$, so $\Delta\vec{x} = \inv{\mat{A}}\,\Delta\vec{b}$. Taking norms and
+\Delta\vec{b}$, so $\Delta\vec{x} = \mat{A}\inv\,\Delta\vec{b}$. Taking norms and
 using the operator-norm inequality $\norm{\mat{M}\vec{v}}\le\norm{\mat{M}}\norm{\vec{v}}$,
 \[
-  \norm{\Delta\vec{x}} \le \norm{\inv{\mat{A}}}\,\norm{\Delta\vec{b}},
+  \norm{\Delta\vec{x}} \le \norm{\mat{A}\inv}\,\norm{\Delta\vec{b}},
   \qquad\text{and from } \mat{A}\vec{x}=\vec{b},\quad
   \norm{\vec{b}} \le \norm{\mat{A}}\,\norm{\vec{x}}.
 \]
 Multiply the two inequalities together and rearrange to get the relative error bound:
 \[
   \boxed{\;\frac{\norm{\Delta\vec{x}}}{\norm{\vec{x}}}
-   \;\le\; \underbrace{\norm{\mat{A}}\,\norm{\inv{\mat{A}}}}_{\displaystyle \kappa(\mat{A})}
+   \;\le\; \underbrace{\norm{\mat{A}}\,\norm{\mat{A}\inv}}_{\displaystyle \kappa(\mat{A})}
    \;\cdot\; \frac{\norm{\Delta\vec{b}}}{\norm{\vec{b}}}\;.}
 \]
 The amplification factor in the middle is the \textbf{condition number}
-$\kappa(\mat{A}) = \norm{\mat{A}}\,\norm{\inv{\mat{A}}}$. It tells you how a relative
+$\kappa(\mat{A}) = \norm{\mat{A}}\,\norm{\mat{A}\inv}$. It tells you how a relative
 error in the input can blow up into a relative error in the output.
 
 \begin{formalbox}
 For the $2$-norm (the usual Euclidean length), the matrix norm $\norm{\mat{A}}$ equals
-the largest singular value $\sigma_{\max}$, and $\norm{\inv{\mat{A}}} = 1/\sigma_{\min}$.
+the largest singular value $\sigma_{\max}$, and $\norm{\mat{A}\inv} = 1/\sigma_{\min}$.
 So
 \[
   \kappa_2(\mat{A}) \;=\; \frac{\sigma_{\max}}{\sigma_{\min}},
@@ -241,7 +241,7 @@ is just the \emph{aspect ratio} of that ellipsoid -- how cigar-shaped it is
 (Figure~\ref{ch33:condellipse}). A round
 ellipsoid (ratio $1$) means $\mat{A}$ stretches every direction about equally, and
 inverting it is benign. A pancake-flat ellipsoid means some direction is squashed
-almost to nothing, so $\inv{\mat{A}}$ must stretch it back enormously, magnifying any
+almost to nothing, so $\mat{A}\inv$ must stretch it back enormously, magnifying any
 error that points that way. Conditioning, geometry, and the SVD are one idea.
 \end{connectionbox}
 
@@ -271,7 +271,7 @@ error that points that way. Conditioning, geometry, and the SVD are one idea.
 circle is the unit sphere; $\mat{A}$ maps it to the solid ellipse with semi-axes
 $\sigma_{\max}$ and $\sigma_{\min}$. A nearly round image (left) means $\mat{A}$
 stretches all directions about equally and is well-conditioned. A flattened image
-(right) means one direction is nearly crushed, so $\inv{\mat{A}}$ must stretch it back
+(right) means one direction is nearly crushed, so $\mat{A}\inv$ must stretch it back
 by the huge factor $1/\sigma_{\min}$, amplifying any error along that axis.}
 \label{ch33:condellipse}
 \end{figure}
@@ -285,14 +285,14 @@ Take
 The two rows are \emph{almost} the same -- two nearly parallel lines. Its determinant
 is $1\cdot 1.001 - 1\cdot 1 = 0.001$, tiny, so the inverse is large:
 \[
-  \inv{\mat{A}} = \frac{1}{0.001}\begin{bmatrix} 1.001 & -1 \\ -1 & 1 \end{bmatrix}
+  \mat{A}\inv = \frac{1}{0.001}\begin{bmatrix} 1.001 & -1 \\ -1 & 1 \end{bmatrix}
    = \begin{bmatrix} 1001 & -1000 \\ -1000 & 1000 \end{bmatrix}.
 \]
 Now watch the amplification directly. With $\vec{b}=\colvec{2\\2.001}$ the exact
 solution is $\vec{x}=\colvec{1\\1}$. Perturb the second entry of $\vec{b}$ by just
 $0.001$ to $\vec{b}'=\colvec{2\\2.002}$:
 \[
-  \vec{x}' = \inv{\mat{A}}\vec{b}' = \colvec{1001\cdot 2 - 1000\cdot 2.002 \\ -1000\cdot 2 + 1000\cdot 2.002}
+  \vec{x}' = \mat{A}\inv\vec{b}' = \colvec{1001\cdot 2 - 1000\cdot 2.002 \\ -1000\cdot 2 + 1000\cdot 2.002}
    = \colvec{0\\2}.
 \]
 A $0.05\%$ change in $\vec{b}$ flipped the answer from $(1,1)$ to $(0,2)$ -- a $100\%$
@@ -305,7 +305,7 @@ that worst-case bound.
 A small determinant does \emph{not} mean ill-conditioned, and a large one does not
 mean well-conditioned -- the determinant has the wrong units. Scale $\mat{A}$ by
 $\tfrac{1}{10}$ and its determinant drops by $10^{n}$, yet $\kappa(\mat{A})$ does not
-change at all, because both $\norm{\mat{A}}$ and $\norm{\inv{\mat{A}}}$ rescale and the
+change at all, because both $\norm{\mat{A}}$ and $\norm{\mat{A}\inv}$ rescale and the
 factors cancel. Conditioning is about the \emph{ratio} of stretches
 $\sigma_{\max}/\sigma_{\min}$, not the overall volume $\det$. Judge sensitivity by
 $\kappa$, never by $\det$.
@@ -466,7 +466,7 @@ would not fit in memory. Direct methods die there.
 But the giant matrices of practice are almost always \textbf{sparse}: mostly zeros, a
 handful of nonzeros per row, because each unknown couples only to its few neighbors (a
 pixel to adjacent pixels, a node to adjacent nodes). For these we use
-\textbf{iterative methods}, which never modify $\mat{A}$ and never form $\inv{\mat{A}}$.
+\textbf{iterative methods}, which never modify $\mat{A}$ and never form $\mat{A}\inv$.
 They only ever multiply $\mat{A}$ by a vector -- cheap when $\mat{A}$ is sparse -- and
 they sneak up on the answer, generating a sequence $\vec{x}^{(0)},
 \vec{x}^{(1)},\vec{x}^{(2)},\ldots$ that converges to $\vec{x}$.
@@ -479,7 +479,7 @@ and if we already had $\vec{x}$ on the right we could read off $\vec{x}$ on the 
 We do not, so we iterate: plug in the current guess on the right to get the next guess
 on the left,
 \[
-  \vec{x}^{(k+1)} = \inv{\mat{D}}\bigl(\vec{b} - \mat{R}\,\vec{x}^{(k)}\bigr).
+  \vec{x}^{(k+1)} = \mat{D}\inv\bigl(\vec{b} - \mat{R}\,\vec{x}^{(k)}\bigr).
 \]
 Component by component, the recipe is plain: solve the $i$-th equation for
 $x_i$, treating every \emph{other} unknown as known from the previous round,
@@ -537,7 +537,7 @@ room settles faster.
 \begin{formalbox}
 These iterations converge for \emph{any} starting guess precisely when the
 \textbf{spectral radius} of the iteration matrix is below $1$. For Jacobi the iteration
-matrix is $\mat{M}=-\inv{\mat{D}}\mat{R}$, and $\vec{x}^{(k+1)}-\vec{x} =
+matrix is $\mat{M}=-\mat{D}\inv\mat{R}$, and $\vec{x}^{(k+1)}-\vec{x} =
 \mat{M}(\vec{x}^{(k)}-\vec{x})$, so the error is multiplied by $\mat{M}$ each step and
 dies iff every eigenvalue of $\mat{M}$ has $\abs{\lambda}<1$. A clean sufficient
 condition you can check by eye: \textbf{strict diagonal dominance},
@@ -635,7 +635,7 @@ finite-element analysis, or when a modern recommendation system solves a sparse 
 system in millions of unknowns, a Krylov-subspace iterative solver (CG for symmetric
 problems, GMRES for general ones) is almost always inside the loop. They win because
 they touch $\mat{A}$ only through matrix-vector products, which respect sparsity and
-parallelize across thousands of cores -- something a dense $\inv{\mat{A}}$ could never
+parallelize across thousands of cores -- something a dense $\mat{A}\inv$ could never
 do.
 \end{applicationbox}
 
@@ -740,7 +740,7 @@ Let us collect the field's hard-won wisdom into a checklist you can actually use
 \begin{enumerate}
   \item \textbf{Never invert a matrix to solve a system.} To solve $\mat{A}\vec{x}=
     \vec{b}$, factor and back-substitute (\texttt{solve}, \texttt{A\textbackslash b}) --
-    do not compute $\inv{\mat{A}}$ and multiply. Forming $\inv{\mat{A}}$ is slower, less
+    do not compute $\mat{A}\inv$ and multiply. Forming $\mat{A}\inv$ is slower, less
     accurate, and destroys sparsity.
   \item \textbf{Never solve least squares via the normal equations.} Use QR or SVD;
     $\mat{A}\T\mat{A}$ squares the condition number.
@@ -761,7 +761,7 @@ Let us collect the field's hard-won wisdom into a checklist you can actually use
 
 \begin{aestheticbox}
 Pure linear algebra hands us perfect objects --
-$\inv{\mat{A}}$, exact eigenvalues, clean subspaces. Numerical linear algebra asks the
+$\mat{A}\inv$, exact eigenvalues, clean subspaces. Numerical linear algebra asks the
 humbler, harder question: \emph{which of these can survive contact with a finite
 machine?} The answers have a pleasing shape. Orthogonal matrices survive because they preserve
 length. Sparse problems survive because we never form the dense inverse. Ill-conditioned
@@ -858,8 +858,8 @@ steps here, and say what general statement this illustrates.
 \begin{exercise}[A proof: orthogonal matrices are perfectly conditioned]
 Let $\mat{Q}$ be a real $n\times n$ orthogonal matrix, $\mat{Q}\T\mat{Q}=\mat{I}$.
 (a) Show $\norm{\mat{Q}\vec{x}}_2=\norm{\vec{x}}_2$ for every $\vec{x}$, hence
-$\norm{\mat{Q}}_2=1$. (b) Show $\inv{\mat{Q}}=\mat{Q}\T$ is also orthogonal, so
-$\norm{\inv{\mat{Q}}}_2=1$. (c) Conclude $\kappa_2(\mat{Q})=1$, and explain in words why
+$\norm{\mat{Q}}_2=1$. (b) Show $\mat{Q}\inv=\mat{Q}\T$ is also orthogonal, so
+$\norm{\mat{Q}\inv}_2=1$. (c) Conclude $\kappa_2(\mat{Q})=1$, and explain in words why
 this makes orthogonal transformations the safest building blocks in numerical linear
 algebra.
 \end{exercise}
