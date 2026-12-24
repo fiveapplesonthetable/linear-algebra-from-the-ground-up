@@ -621,7 +621,10 @@ say. Each data point is a row of $\mat{A}$ (the features) and an entry of $\vec{
 price). There are far more houses than features, so $\mat{A}\vec{x}=\vec{b}$ is wildly
 overdetermined and has no exact solution: no single line passes through every messy point. The
 linear-regression coefficients that every spreadsheet, statistics package, and machine-learning
-library computes are \emph{exactly} $\hat{\vec{x}}=(\mat{A}\T\mat{A})\inv\mat{A}\T\vec{b}$. The
+library reports are, on paper and for independent columns,
+$\hat{\vec{x}}=(\mat{A}\T\mat{A})\inv\mat{A}\T\vec{b}$. (Good software reaches the same numbers
+through $\mat{Q}\mat{R}$ or the SVD, Chapters~20 and~33, because forming $\mat{A}\T\mat{A}$ loses
+accuracy.) The
 ``predictions'' $\hat{\vec{b}}=\mat{P}\vec{b}$ are the projection of reality onto the span of your
 features, and the residuals $\vec{e}=\vec{b}-\hat{\vec{b}}$ are the part of reality your model
 cannot explain -- guaranteed orthogonal to every feature, which is why a well-fit linear model's

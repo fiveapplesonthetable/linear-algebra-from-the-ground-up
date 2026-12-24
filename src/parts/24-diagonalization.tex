@@ -590,10 +590,11 @@ eigen-direction there is no eigenbasis, so the matrix is defective.}
 \end{figure}
 
 \begin{intuitionbox}
-A defective matrix is one that does something a diagonal matrix simply cannot:
-it has a direction that gets \emph{rotated into} another, never purely scaled.
-Pure scaling along independent axes is the entire repertoire of a diagonal
-matrix, so any genuine ``tipping over'' that cannot be undone by a change of axes
+A diagonal matrix turns most vectors too; what makes it simple is that it has a
+full set of $n$ independent directions that are \emph{only scaled}. A defective
+matrix is one with too few such directions, so no choice of axes can describe it as
+pure scaling. Pure scaling along independent axes is the entire repertoire of a
+diagonal matrix, so any genuine ``tipping over'' that cannot be undone by a change of axes
 is the fingerprint of defectiveness. The repeated-eigenvalue shear is the
 canonical culprit.
 \end{intuitionbox}

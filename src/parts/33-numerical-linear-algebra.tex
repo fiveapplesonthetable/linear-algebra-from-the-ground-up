@@ -646,9 +646,11 @@ Iterative ideas also conquer eigenvalues. The simplest eigenvalue algorithm, the
 using nothing but repeated matrix-vector multiplication.
 
 The idea: start with almost any vector $\vec{v}^{(0)}$ and hit it with $\mat{A}$ over
-and over. Write $\vec{v}^{(0)}$ in an eigenbasis,
+and over. Suppose $\mat{A}$ has a full set of $n$ independent eigenvectors, and write
+$\vec{v}^{(0)}$ in that eigenbasis,
 $\vec{v}^{(0)} = c_1\vec{x}_1 + c_2\vec{x}_2 + \cdots + c_n\vec{x}_n$, where
-$\abs{\lambda_1} > \abs{\lambda_2}\ge\cdots$. Then
+$\abs{\lambda_1} > \abs{\lambda_2}\ge\cdots$ and $c_1 \ne 0$ (a random start makes $c_1 = 0$
+practically impossible). Then
 \[
   \mat{A}^k\vec{v}^{(0)} = c_1\lambda_1^k\vec{x}_1 + c_2\lambda_2^k\vec{x}_2 + \cdots
    = \lambda_1^k\Bigl(c_1\vec{x}_1 + c_2(\tfrac{\lambda_2}{\lambda_1})^k\vec{x}_2 + \cdots\Bigr).
@@ -710,11 +712,15 @@ each step.}
 \begin{applicationbox}
 \textbf{PageRank is the power method.} Google's original ranking treated the web as a
 giant matrix $\mat{A}$ where $A_{ij}$ is the probability a random surfer hops from page
-$j$ to page $i$. The importance of every page is the dominant eigenvector of that
+$j$ to page $i$ (Chapter~35 writes the transpose, with $P_{ij}$ going from $i$ to $j$).
+Now and then the surfer jumps to a random page instead of following a link. The
+importance of every page is the dominant eigenvector of the resulting
 billion-by-billion matrix -- and you find it by exactly the iteration above: start with
-a uniform vector, multiply by $\mat{A}$, normalize, repeat. Because $\mat{A}$ is
-enormously sparse (each page links to only a handful of others), each multiplication is
-cheap, and the dominant eigenvalue is conveniently $1$ with a clear gap to the next, so
+a uniform vector, multiply, normalize, repeat. The random jumps fill every entry of that
+matrix, but they only add the same small amount to every page, so each multiplication
+costs no more than one with the enormously sparse link matrix (each page links to only a
+handful of others). The jumps also pay for themselves: the dominant eigenvalue is $1$,
+and every other one has magnitude at most $0.85$ (the usual chance of following a link), so
 the power method converges in a few dozen sweeps over the entire web. The whole of
 linear algebra's spectral theory, run iteratively, ranked the internet.
 \end{applicationbox}
@@ -726,8 +732,9 @@ shift and invert (apply the power method to $(\mat{A}-\mu\mat{I})\inv$ to find t
 eigenvalue nearest $\mu$), or deflate, or -- for all eigenvalues at once -- use the
 \textbf{QR algorithm}, the true workhorse: repeatedly factor $\mat{A}_k=\mat{Q}_k\mat{R}_k$
 and reassemble $\mat{A}_{k+1}=\mat{R}_k\mat{Q}_k$. Astonishingly, this similarity
-iteration drives the matrix toward upper-triangular form, reading the eigenvalues off
-the diagonal. It is the power method's grown-up sibling and what \texttt{eig} actually
+iteration drives the matrix toward upper-triangular form when the eigenvalues differ in
+magnitude, and you read them off the diagonal. For a real matrix, a complex-conjugate pair
+leaves a $2\times 2$ block on the diagonal instead, whose own two eigenvalues are the pair. It is the power method's grown-up sibling and what \texttt{eig} actually
 calls.
 \end{remark}
 
