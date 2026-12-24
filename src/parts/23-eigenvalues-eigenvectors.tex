@@ -473,7 +473,7 @@ ellipse, while a negative eigenvalue flips one direction end-to-end.
     \node at (0.5,-2.95) {\small positive stretches, negative flips};
   \end{scope}
 \end{tikzpicture}
-\caption{Left: when both eigenvalues are positive, the matrix turns the unit
+\caption{Left: when the eigenvectors are perpendicular and both eigenvalues are positive, the matrix turns the unit
 circle into an ellipse whose axes are the eigenvector directions, stretched by the
 eigenvalues. Right: a negative eigenvalue ($\lambda_2=-1$) flips that
 eigendirection end-to-end while the positive one ($\lambda_1=2$) stretches.}
@@ -702,15 +702,15 @@ dictionary between a matrix and a complex number.
 
 \begin{focusbox}
 \textbf{The complex eigenvalue dictionary.} A pair of complex eigenvalues
-$\lambda=r e^{\pm i\theta}$ means the matrix \emph{spirals}: it rotates by the
+$\lambda=r e^{\pm i\theta}$ means the matrix \emph{spirals}: in suitable coordinates it rotates by the
 angle $\theta$ while scaling by the radius $r=|\lambda|$ per application.
 \begin{itemize}
-  \item $|\lambda|=1$: pure rotation, lengths preserved.
+  \item $|\lambda|=1$: pure rotation in those coordinates; vectors circle or move around an ellipse for ever.
   \item $|\lambda|<1$: inward spiral, the origin is attracting.
   \item $|\lambda|>1$: outward spiral, the origin is repelling.
 \end{itemize}
 Real eigenvalues stretch along fixed lines; complex eigenvalues rotate-and-scale
-in invariant planes. Together they describe everything a real matrix can do.
+in invariant planes. Together they describe every real matrix with a full set of eigenvectors.
 \end{focusbox}
 
 \begin{example}[A spiral matrix]

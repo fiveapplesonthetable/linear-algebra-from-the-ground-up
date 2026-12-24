@@ -255,8 +255,8 @@ Take a walk and chew on this. You did three subtractions to get to $\mat{U}$. To
 to $\mat{A}$ you must undo them \emph{in reverse order} -- last subtraction undone first.
 Yet $\mat{L}$ lists the multipliers in \emph{forward} order with no scrambling. How can the
 order not matter for assembling $\mat{L}$ even though it absolutely matters for the row
-operations themselves? (Hint: think about which rows each step reads from versus writes to.
-A step writes to a row no later step ever reads.)
+operations themselves? (Hint: when the steps are undone in reverse order, think about which rows each one reads
+from versus writes to. An undoing step writes to a row that no later undoing step reads.)
 \end{walkbox}
 
 \begin{strangbox}
@@ -633,8 +633,8 @@ $\tfrac13 n^3$; each additional solve costs about $n^2$. Their ratio is
 So one factorization ``is worth'' roughly $n/3$ solves. For a modest $n=300$, the factor
 step costs as much as a hundred substitution steps. If you have a hundred right-hand sides
 and you re-eliminate each time, you do a hundred cubic operations; if you factor once and
-substitute, you do one cubic plus a hundred quadratics -- essentially the cost of a
-\emph{single} naive solve. That is the difference between a job finishing in a second and
+substitute, you do one cubic plus a hundred quadratics -- about twice the cost of
+a \emph{single} naive solve. That is the difference between a job finishing in a second and
 finishing in a minute.
 
 \begin{example}[Counting the win]
@@ -658,7 +658,7 @@ same matrix with changing right-hand sides -- and you will see it constantly -- 
 
 A short, careful accounting of the boundaries.
 
-\textbf{Pure $\mat{L}\mat{U}$ (no permutation) exists} exactly when elimination never needs a
+\textbf{For an invertible $\mat{A}$, pure $\mat{L}\mat{U}$ (no permutation) exists} exactly when elimination never needs a
 swap, i.e. when every pivot turns out nonzero without reordering. A clean sufficient
 condition: if every \emph{leading principal submatrix} of $\mat{A}$ (the top-left
 $1\times 1$, $2\times 2$, \dots, $k\times k$ blocks) is invertible, then $\mat{A}=\mat{L}\mat{U}$

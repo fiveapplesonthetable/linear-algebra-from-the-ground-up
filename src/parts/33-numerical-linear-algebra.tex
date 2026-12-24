@@ -44,7 +44,7 @@ with a fixed budget of digits. A double-precision (``float64'') number looks lik
 a sign, a $52$-bit fraction (the \emph{mantissa}), and an exponent $e$. Because the
 mantissa has only $52$ bits, the gap between one representable number and the next is
 relative, not absolute: near $1$ the spacing is about $2^{-52}\approx 2.2\times
-10^{-16}$, and near $1000$ it is a thousand times larger. The single most important
+10^{-16}$, and near $1000$ it is $512$ times larger. The single most important
 constant in the subject is this spacing at $1$, called \textbf{machine epsilon}:
 \[
   \eps_{\text{mach}} \;=\; 2^{-52} \;\approx\; 2.22\times 10^{-16}.
@@ -788,7 +788,7 @@ Double precision has a $52$-bit mantissa, so $\eps_{\text{mach}}=2^{-52}$. (a) E
 $\eps_{\text{mach}}$ in decimal and confirm it gives roughly $16$ significant digits.
 (b) Explain in one sentence why the smallest number you can add to $1.0$ and get a
 result different from $1.0$ is about $\eps_{\text{mach}}$, while near $1000$ that
-smallest difference is about $1000\,\eps_{\text{mach}}$.
+smallest difference is about $500\,\eps_{\text{mach}}$.
 \end{exercise}
 
 \begin{exercise}[Catastrophic cancellation]
